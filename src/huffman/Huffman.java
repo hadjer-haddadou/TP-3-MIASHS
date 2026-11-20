@@ -20,8 +20,8 @@ public class Huffman {
 	// 3 constrction un nv noeud de l'arbre ayant pour fils les elements retirés, puis associe  un nb d'occ = somme des nb d'occurence de ces 2 elements
 	// 4 placer le nv noeud dans la liste, reste triée
 	// 5 on reprend on 2 tant que la liste a au -  elem, quand y'en a 1 seul, = racine de l'arbre 
-	
-	
+
+
 	// L’arbre de Huffman détermine le code binaire qui est ensuite associé à chaque caractère. Ce code
 	// correspond au parcours effectué depuis la racine de l’arbre pour atteindre le caractère:le fils gauche : 0, fils droit 1
 	//  un dictionnaire associant un code binaire à chaque caractère pour coder des textes, l’arbre étant surtout utile dans le décodage. 
@@ -32,40 +32,55 @@ public class Huffman {
 
 
 	//renvoie une Map qui associe à chaque caractère le nombre de ses occurrences dans le texte fourni en paramètre.
-	
+
 	private Map<Character, String> dictionnaire;
 	private NoeudAbstrait arbre;
+
+	public Huffman(String texte) {
+		initArbre(compteCaracteres(texte));
+		initDictionnaire();
+	}
+
+	private Map<Character, Integer> compteCaracteres(String texte) {
+		Map<Character, Integer> comptes = new HashMap<>();
+
+		for (int i = 0; i < texte.length(); i++) {
+			char c = texte.charAt(i);
+			if (comptes.containsKey(c)) {
+				comptes.put(c, comptes.get(c) + 1);
+			} else {
+				comptes.put(c, 1);
+			}
+		}
+
+		return comptes;
+	} 
+
+
+	private void initArbre(Map<Character, Integer> comptes) {
+		//algo detaillé dans l'énoncé
+		ListeTriee liste = new ListeTriee();
+
+		//étape 1
+		for (Character c : comptes.keySet()) {
+			liste.add(new Feuille(c, comptes.get(c)));
+		}
+		//étape 2
+		while (comptes.size() >= 2) {
+			NoeudAbstrait n1 = liste.removeFirst();
+			NoeudAbstrait n2 = liste.removeFirst();
+			//étape 3
+			Noeud parent = new Noeud(n1.getPoids() + n2.getPoids(), n1, n2);
+			//étape 4
+			liste.add(parent);
+		}
+
+	}
 	
-	 public Huffman(String texte) {
-	initArbre(compteCaracteres(texte));
-	initDictionnaire();
-	 }
-	 
-	 private Map<Character, Integer> compteCaracteres(String texte) {
-		    Map<Character, Integer> comptes = new HashMap<>();
-
-		    for (int i = 0; i < texte.length(); i++) {
-		        char c = texte.charAt(i);
-		        if (comptes.containsKey(c)) {
-		            comptes.put(c, comptes.get(c) + 1);
-		        } else {
-		            comptes.put(c, 1);
-		        }
-		    }
-
-		    return comptes;
-		} 
-			 
-	 
-	 private void initArbre(Map<Character, Integer> comptes) {
-		 //algo detaillé dans l'énoncé
-		 ListeTriee liste = new ListeTriee();
-		 
-	 }
-	 private void initDictionnaire() {...}
-	 public NoeudAbstrait getArbre() {…}
-	 public Map<Character, String> getDictionnaire() {...}
-	 public String code(String texte) throws CaractereInconnuException {...}
-	 public String decode(String texte) throws FinDeTexteInattendueException {...} 
+	private void initDictionnaire() {...}
+	public NoeudAbstrait getArbre() {…}
+	public Map<Character, String> getDictionnaire() {...}
+	public String code(String texte) throws CaractereInconnuException {...}
+	public String decode(String texte) throws FinDeTexteInattendueException {...} 
 
 }

@@ -9,9 +9,7 @@ public abstract class NoeudAbstrait implements Comparable<NoeudAbstrait>  {
 		 this.poids=poids;
 	 }
 	 
-	 public NoeudAbstrait() {
-		 this.poids = 0;
-	 }
+
 	 
 	 public int getPoids() {
 		 return this.poids;
