@@ -76,11 +76,55 @@ public class Huffman {
 		}
 
 	}
-	
-	private void initDictionnaire() {...}
-	public NoeudAbstrait getArbre() {…}
-	public Map<Character, String> getDictionnaire() {...}
-	public String code(String texte) throws CaractereInconnuException {...}
-	public String decode(String texte) throws FinDeTexteInattendueException {...} 
 
+	private void initDictionnaire() {
+		this.dictionnaire = new HashMap<>();
+		if (this.arbre != null) {
+			this.arbre.fournitCodes(this.dictionnaire, "");
+		}
+	}
+
+	public NoeudAbstrait getArbre() {
+		return arbre;
+	}
+	public Map<Character, String> getDictionnaire() {
+		return dictionnaire;
+	}
+
+	public String code(String texte) throws CaractereInconnuException {
+		String res ="";
+
+		for(int i = 0; i<texte.length(); i++) {
+			char c = texte.charAt(i);
+
+			if(! this.dictionnaire.containsKey(c)) {
+				throw new CaractereInconnuException();
+			}
+			res = res + this.dictionnaire.get(c);
+		}
+		return res;
+	}
+
+
+	public String decode(String texte) throws FinDeTexteInattendueException {
+		if (this.arbre == null && !texte.isEmpty()) {
+			throw new FinDeTexteInattendueException();
+		}
+
+		String res = "";
+		int i = 0;
+
+		while (i < texte.length()) {
+			Character c = this.arbre.getNextChar(texte.substring(i));
+			res = res + c;
+			i = i + this.dictionnaire.get(c).length();
+		}
+
+		return res;
+	}
 }
+
+
+
+
+

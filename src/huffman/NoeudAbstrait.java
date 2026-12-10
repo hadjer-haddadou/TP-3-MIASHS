@@ -20,10 +20,8 @@ public abstract class NoeudAbstrait implements Comparable<NoeudAbstrait>  {
 	 }
 	 
 	 public abstract void fournitCodes(Map<Character, String> m, String prefixe);
-	 public abstract Character getNextChar(String s) {
 		 
-	throws FinDeTexteInattendueException;
-	 }
+	 public abstract Character getNextChar(String s) throws FinDeTexteInattendueException ;
 	 public abstract int hauteur();
 	}
-}
+
